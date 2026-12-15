@@ -1,112 +1,53 @@
 # Code128 Encoder (C++)
 
-Ein einfacher Code-128-Encoder (Subset B), implementiert in C++ mit Eingabevalidierung, Checksum-Berechnung und Unit Tests.
+A small C++ learning project that converts printable ASCII text into Code 128 subset B symbol values. It includes input validation, checksum calculation and basic unit test cases.
 
----
+## What it does
 
-## Beschreibung
+- Accepts printable ASCII characters (32–126).
+- Rejects empty input and unsupported characters.
+- Produces start code 104, data codewords, a weighted checksum modulo 103, and stop code 106.
 
-Dieses Projekt implementiert einen einfachen Code-128-Encoder für **Subset B**.  
-Das Programm nimmt einen ASCII-Text als Eingabe und wandelt ihn in eine Liste von Code-128-Symbolwerten um.
+Example for the input `A`:
 
-Die Ausgabe enthält:
-- Startcode
-- Daten-Codewörter
-- Checksumme
-- Stopcode
+```text
+104 33 34 106
+```
 
-Der Fokus liegt auf korrekter Kodierung, sauberer Struktur und guter Lesbarkeit des Codes.
+The program outputs symbol values, not a rendered barcode image.
 
----
+## Build and run
 
-## Designentscheidungen
-
-Das Programm ist in mehrere Komponenten aufgeteilt:
-
-- **Cd128Encoder**  
-  Verantwortlich für die Kodierung und die Berechnung der Checksumme.
-
-- **Validator**  
-  Prüft die Eingabe (leerer String, ungültige ASCII-Zeichen).
-
-- **main**  
-  Zuständig für Ein- und Ausgabe (CLI).
-
-Diese Struktur verbessert die Wartbarkeit und Lesbarkeit des Codes.
-
----
-
-## Voraussetzungen
-
-- C++17 oder neuer
-- Microsoft Visual Studio / MSVC  
-  oder
-- CMake
-
----
-
-## Build
-
-### Mit MSVC (ohne CMake)
+Requirements: a C++17 compiler and CMake 3.16 or later.
 
 ```bash
-cl /EHsc /std:c++17 mein.cpp Cd128Encoder.cpp Validator.cpp
+cmake -S . -B build
+cmake --build build
+```
 
-Mit CMake:
+Run the generated `code128-encoder` executable in the build directory (or its configuration subdirectory, such as `Debug`, with a multi-configuration generator).
 
-mkdir build
-cd build
-cmake ..
-cmake --build .
+## Project structure
 
-## Ausführung
-Mit MSVC:
-mein.exe
+| File | Purpose |
+| --- | --- |
+| `Cd128Encoder.cpp/.h` | Encoding and checksum calculation |
+| `Validator.cpp/.h` | Input validation |
+| `mein.cpp` | Command-line interface |
+| `tests.cpp` | Catch2 unit test cases |
+| `CMakeLists.txt` | Application build configuration |
 
-### Mit CMake
+## Unit tests
 
-```bash
-.\build\Debug\code128-encoder.exe
+The repository includes Catch2 amalgamated source files and test cases for valid, empty and invalid inputs. The current CMake configuration builds the application only. With MSVC, the tests can be built separately:
 
-## Eingabe und Ausgabe:
-Eingabe: ASCII-Text (Zeichenbereich 32–126, Subset B)
-Ausgabe: Liste von Code-128-Symbolwerten
-Validierung und Fehlerbehandlung
+```bat
+cl /EHsc /std:c++17 tests.cpp Cd128Encoder.cpp Validator.cpp catch_amalgamated.cpp /Fe:tests.exe
+tests.exe
+```
 
-Die Eingabe wird vor der Kodierung überprüft:
+The tests have not been rerun as part of this documentation update.
 
-Leere Eingabe → Fehler
-Ungültige Zeichen → Fehler
+## Scope
 
-Fehler werden als Exception (std::invalid_argument) behandelt und ausgegeben.
-
-# Beispiel:
-
-
-Eingabe:
-
-HELLO123
-
-Ausgabe:
-
-104 40 33 44 44 47 17 18 19 0 106
-
-# Projektstruktur
-Cd128Encoder.* → Implementierung der Kodierungslogik
-Validator.* → Überprüfung der Eingabe
-mein.cpp → Programmeinstieg (Ein- und Ausgabe)
-
-## Tests
-
-Für das Projekt wurden Unit Tests mit Catch2 implementiert.
-
-Getestet wurden:
-- Gültige Eingaben
-- Leere Eingaben (Exception)
-- Ungültige Zeichen (Exception)
-
-### Tests ausführen
-
-```bash
-cl /EHsc /std:c++17 tests.cpp Cd128Encoder.cpp Validator.cpp catch_amalgamated.cpp
-.\tests.exe
+This project implements subset B for printable ASCII. It does not generate barcode graphics or implement automatic switching between Code 128 subsets.
